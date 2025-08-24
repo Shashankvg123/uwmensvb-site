@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UW Men's Volleyball Club - Home</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <!-- Load data first, then home logic -->
+  <script src="js/events.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="container">
+        <a href="index.html" class="logo">UW Men's Volleyball Club</a>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="why.html">Why</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="leadership.html">Leadership</a></li>
+          <li><a href="schedule.html">Schedule</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>UW Men's Volleyball Club</h1>
+      <p>Compete locally and nationally, build community, and develop players of all levels.</p>
+
+      <figure class="hero-media img-lg">
+        <img src="images/Team.jpg" alt="UW Men's Volleyball team" loading="lazy" decoding="async"/>
+      </figure>
+    </div>
+
+    <!-- Next Upcoming Event -->
+    <section class="container" id="next-up">
+      <h2>Next Upcoming Event</h2>
+      <div id="nextEventCard" class="event-card">
+        <!-- Filled by home.js -->
+      </div>
+    </section>
+
+    <!-- What We Do -->
+    <section class="container">
+      <h2>What We Do</h2>
+      <div class="features">
+        <div class="feature">
+          <h3>National Tournament</h3>
+          <p>Compete against high-caliber club teams at travel tournaments and NCVF Nationals.</p>
+        </div>
+        <div class="feature">
+          <h3>Local &amp; Regional</h3>
+          <p>Play in Seattle leagues, PNW tournaments, and showcase events.</p>
+        </div>
+        <div class="feature">
+          <h3>Coaching &amp; Development</h3>
+          <p>Train with experienced staff; build skills from fundamentals to advanced systems.</p>
+        </div>
+        <div class="feature">
+          <h3>Culture</h3>
+          <p>BBQs, fundraisers, and club outings that foster community on and off the court.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 UW Men's Volleyball Club. All rights reserved.</p>
+  </footer>
+</body>
+</html>

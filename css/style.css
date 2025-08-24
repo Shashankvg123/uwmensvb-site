@@ -1,0 +1,219 @@
+/* -----------------------------------
+   UW Men's Volleyball - style.css
+   (global styles + smaller images + leadership layout)
+----------------------------------- */
+
+/* Brand & base colors */
+:root {
+  --primary-color: #4B2E83;    /* UW Purple */
+  --secondary-color: #FDB515;  /* UW Gold */
+  --bg-color: #ffffff;         /* White background */
+  --text-color: #333333;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* Header / Nav */
+header { background-color: var(--primary-color); position: sticky; top: 0; z-index: 1000; }
+nav .container { display: flex; justify-content: space-between; align-items: center; padding: 1rem; }
+nav ul { list-style: none; display: flex; gap: 1rem; margin: 0; padding: 0; }
+nav a { color: #ffffff; text-decoration: none; font-weight: bold; }
+nav a:hover { text-decoration: underline; }
+
+/* Layout */
+.container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+h1, h2, h3 { margin-bottom: 1rem; color: var(--primary-color); }
+
+/* Hero (no bg image; inline <img> preferred) */
+.hero {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--primary-color);
+}
+
+/* Cards / grids */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
+.feature { background: #ffffff; padding: 1rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+.faq-list { list-style: none; padding: 0; }
+.faq-list li { margin-bottom: 1.5rem; }
+
+.team, .tier, .leader, .event { margin-bottom: 2rem; }
+
+/* Placeholder (if any remain) */
+.placeholder {
+  border: 2px dashed var(--secondary-color);
+  padding: 2rem;
+  text-align: center;
+  color: var(--secondary-color);
+  font-style: italic;
+}
+
+/* Footer */
+footer { background-color: var(--primary-color); color: #ffffff; text-align: center; padding: 1rem; }
+
+/* -----------------------------------
+   Smaller, responsive images
+----------------------------------- */
+
+/* Images never overflow their container */
+img { max-width: 100%; height: auto; }
+
+/* Default media wrapper (used around most images) */
+.hero-media {
+  margin: 1rem auto;
+  max-width: clamp(320px, 70vw, 800px);   /* smaller cap */
+}
+
+/* Team/section images even smaller than hero */
+.team .hero-media,
+.leader .hero-media,
+.tier .hero-media {
+  max-width: clamp(280px, 60vw, 560px);
+}
+
+/* Image treatment */
+.hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 3px solid var(--secondary-color);
+  box-shadow: 0 6px 20px rgba(0,0,0,.12);
+}
+
+/* Optional utilities for per-image control */
+.img-xs { max-width: 360px; }
+.img-sm { max-width: 420px; }
+.img-md { max-width: 560px; }
+.img-lg { max-width: 800px; }
+
+/* -----------------------------------
+   Leadership page: side-by-side cards
+----------------------------------- */
+.leader-card {
+  display: grid;
+  grid-template-columns: minmax(140px, 240px) 1fr; /* photo | content */
+  grid-template-areas: "photo content";
+  align-items: start;
+  gap: clamp(12px, 2vw, 24px);
+  background: #fff;
+  border-radius: 12px;
+  border-left: 6px solid var(--secondary-color); /* gold accent */
+  padding: clamp(12px, 2vw, 20px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.06);
+  margin-bottom: 1.25rem;
+}
+
+.leader-card.reverse {
+  grid-template-columns: 1fr minmax(140px, 240px);
+  grid-template-areas: "content photo";
+}
+
+.leader-photo { grid-area: photo; margin: 0; }
+.leader-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;   /* square */
+  object-fit: cover;     /* crop to fill */
+  border-radius: 12px;
+  border: 3px solid var(--secondary-color);
+  box-shadow: 0 6px 16px rgba(0,0,0,.1);
+}
+
+.leader-content { grid-area: content; }
+.leader-content h3 { margin: 0 0 .25rem 0; color: var(--primary-color); }
+.leader-content .role { margin: 0 0 .5rem 0; font-weight: 700; color: #555; }
+.leader-content p { margin: 0 0 .5rem 0; }
+
+@media (max-width: 720px) {
+  .leader-card,
+  .leader-card.reverse {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "photo"
+      "content";
+  }
+}
+
+/* -----------------------------------
+   Calendar (Schedule page) – keep working & responsive
+----------------------------------- */
+.calendar {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.08);
+  padding: 1rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+.cal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .75rem; margin-bottom: 1rem;
+}
+.cal-header h2 { margin: 0; color: var(--primary-color); font-size: clamp(1rem, 2.2vw, 1.4rem); }
+.cal-nav { display: flex; gap: .5rem; }
+.cal-nav button {
+  background: var(--primary-color); color: #fff; border: 0; border-radius: 10px;
+  padding: clamp(6px, 1.2vw, 10px) clamp(10px, 1.8vw, 12px);
+  cursor: pointer; font-weight: 700; font-size: clamp(0.85rem, 1.8vw, 1rem);
+}
+.cal-nav button:hover { filter: brightness(1.05); }
+.cal-nav button:active { transform: translateY(1px); }
+
+.cal-weekdays, .cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(4px, 0.9vw, 8px);
+}
+.cal-weekdays div {
+  text-align: center; font-weight: 700; color: var(--primary-color);
+  padding: .25rem 0; font-size: clamp(0.75rem, 1.8vw, 0.95rem);
+}
+.cal-grid, .cal-grid * { min-width: 0; }
+
+.cal-cell {
+  position: relative; background: #fff; border: 1px solid #eee; border-radius: 10px;
+  padding: clamp(6px, 1.2vw, 10px);
+  min-height: clamp(54px, 11vw, 110px);
+  aspect-ratio: 1 / 1;
+  display: flex; flex-direction: column; gap: .25rem;
+}
+.cal-cell.muted { opacity: .45; }
+.cal-cell .date { font-weight: 700; color: var(--primary-color); font-size: clamp(0.75rem, 1.8vw, 1rem); }
+.cal-cell .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--secondary-color); display: inline-block; margin-right: .4rem; }
+.cal-cell .items { margin-top: auto; font-size: clamp(0.65rem, 1.6vw, 0.85rem); }
+.cal-cell .items div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.cal-cell.today { outline: 3px solid var(--secondary-color); outline-offset: 2px; box-shadow: 0 3px 12px rgba(0,0,0,.08); }
+
+.event-list { margin-top: 1.25rem; display: grid; gap: .75rem; }
+.event-card {
+  background: #fff; border-radius: 10px; border-left: 6px solid var(--secondary-color);
+  padding: .75rem 1rem; box-shadow: 0 4px 12px rgba(0,0,0,.06);
+}
+.event-card h3 { margin: 0 0 .25rem 0; color: var(--primary-color); font-size: 1rem; }
+.event-card .meta { font-size: .9rem; color: #555; }
+
+/* Nav stack on small screens */
+@media (max-width: 768px) {
+  nav .container { flex-direction: column; }
+  nav ul { flex-direction: column; gap: 0.5rem; }
+}
+
+/* Extra-tight phones */
+@media (max-width: 360px) {
+  .cal-cell { min-height: 48px; }
+}
